@@ -4,18 +4,18 @@
  * and open the template in the editor.
  */
 package prueba.pkg2;
+import javax.swing.SwingUtilities;
 
 /**
  *
  * @author gigiw
  */
 public class Prueba2 {
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+        SwingUtilities.invokeLater(() -> {
+            MenuPrincipal ventana = new MenuPrincipal();
+            ventana.setVisible(true);
+        });
     }
-    
 }
+
