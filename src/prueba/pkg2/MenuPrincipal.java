@@ -25,7 +25,8 @@ public class MenuPrincipal extends JFrame {
     private AdministradorRestaurante sistema;
     private JPanel panelContenido;
     private CardLayout cardLayout;
-
+    private PanelConsultaPedidos panelConsulta;
+private PanelPedidos panelPedidos;
     public MenuPrincipal() {
         sistema = new AdministradorRestaurante();
         ManejoArchivos.cargarDatos(sistema);
@@ -70,16 +71,21 @@ public class MenuPrincipal extends JFrame {
         "productos"
 );
 
-        panelContenido.add(
-                crearPanelTemporal("CREAR PEDIDOS"),
-                "pedidos"
-        );
+        panelPedidos = new PanelPedidos(sistema);
 
-        panelContenido.add(
-                crearPanelTemporal("CONSULTA DE PEDIDOS"),
-                "consulta"
-        );
+panelContenido.add(
+        panelPedidos,
+        "pedidos"
+);
 
+        panelConsulta = new PanelConsultaPedidos(sistema);
+
+panelContenido.add(
+        panelConsulta,
+        "consulta"
+);
+JButton btnRecuperar = crearBoton("Recuperar información");
+panelMenu.add(btnRecuperar);
         btnInicio.addActionListener(e ->
                 cardLayout.show(panelContenido, "inicio")
         );
@@ -88,13 +94,21 @@ public class MenuPrincipal extends JFrame {
                 cardLayout.show(panelContenido, "productos")
         );
 
-        btnPedidos.addActionListener(e ->
-                cardLayout.show(panelContenido, "pedidos")
-        );
+       btnPedidos.addActionListener(e -> {
 
-        btnConsulta.addActionListener(e ->
-                cardLayout.show(panelContenido, "consulta")
-        );
+    panelPedidos.actualizarProductos();
+
+    cardLayout.show(panelContenido, "pedidos");
+
+});
+
+   btnConsulta.addActionListener(e -> {
+
+    panelConsulta.actualizarTabla();
+
+    cardLayout.show(panelContenido, "consulta");
+
+});
 
         btnGuardar.addActionListener(e -> guardarInformacion());
 

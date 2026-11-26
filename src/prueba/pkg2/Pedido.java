@@ -53,6 +53,9 @@ public class Pedido implements Serializable {
         this.estado = estado;
     }
 
+    public void setModalidad(ModalidadServicio modalidad) {
+    this.modalidad = modalidad;
+}
     public void agregarProducto(Producto producto, int cantidad) {
         DetallePedido detalle = new DetallePedido(producto, cantidad);
         detalles.add(detalle);
