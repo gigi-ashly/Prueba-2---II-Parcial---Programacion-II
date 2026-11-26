@@ -66,9 +66,9 @@ public class MenuPrincipal extends JFrame {
         panelContenido.add(crearPanelInicio(), "inicio");
 
         panelContenido.add(
-                crearPanelTemporal("GESTIÓN DE PRODUCTOS"),
-                "productos"
-        );
+        new PanelProductos(sistema),
+        "productos"
+);
 
         panelContenido.add(
                 crearPanelTemporal("CREAR PEDIDOS"),
